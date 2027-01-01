@@ -244,13 +244,13 @@
 			</div>
 
 			<div class="intro-text">
-			<p class="intro-large">Observations of the first billion years are indirect, noisy, and come from very different telescopes.  How do we turn them into knowledge about the first galaxies and cosmology?
-			We use <b>Bayesian inference</b>: we simulate the Universe for many different galaxy and cosmological parameters, mimic what each telescope would see, and find which models agree with the actual data.
-			We pioneered this approach for 3D maps of the cosmic 21cm signal with <a href="https://ui.adsabs.harvard.edu/abs/2015MNRAS.449.4246G/abstract" target="_blank" rel="noopener noreferrer">21CMMC</a>, which runs <a href="https://ui.adsabs.harvard.edu/abs/2011MNRAS.411..955M/abstract" target="_blank" rel="noopener noreferrer">21cmFAST</a> simulations on-the-fly.
-			The same framework lets us combine different observations, such as <a href="https://ui.adsabs.harvard.edu/abs/2019MNRAS.484..933P/abstract" target="_blank" rel="noopener noreferrer">galaxy luminosity functions</a>, the <a href="https://ui.adsabs.harvard.edu/abs/2025PASA...42...49Q/abstract" target="_blank" rel="noopener noreferrer">Lyman alpha forest</a> and the <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.526.3170N/abstract" target="_blank" rel="noopener noreferrer">cosmic microwave background</a>, with each one telling us something that the others cannot.</p>
-			<p class="intro-large"><b>Machine learning</b> makes this faster and more accurate.  Our <a href="https://arxiv.org/abs/2309.05697" target="_blank" rel="noopener noreferrer">emulator</a> replaces a simulation with a neural network that is over ten thousand times cheaper to run.  Its <a href="https://arxiv.org/abs/2606.00219" target="_blank" rel="noopener noreferrer">latest version</a> includes the very first galaxies, and was used to interpret data from the HERA telescope.
-			With <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.524.4239P/abstract" target="_blank" rel="noopener noreferrer">simulation-based inference</a>, we can learn the statistics of the data directly from simulations, instead of having to assume them.  Neural networks can even learn <a href="https://arxiv.org/abs/2107.00018" target="_blank" rel="noopener noreferrer">directly from images</a> of the 21cm signal.
-			The ultimate goal is to use all of the information in the sky.  Our new framework, <a href="https://arxiv.org/abs/2609.09102" target="_blank" rel="noopener noreferrer">TILING</a>, reconstructs the <b>initial conditions</b> of an observed patch of the Universe from maps of galaxies and the 21cm signal.  This would allow us to simulate its entire history, including the galaxies that are too faint to be seen.</p>
+			<p class="intro-large">Observations of the first billion years are indirect, noisy, and come from very different telescopes.  How do we use them to learn about the first galaxies and cosmology?
+			We use <b>Bayesian inference</b>: we simulate the Universe for many different galaxy and cosmological parameters, forward-model what each telescope would observe, and compute how probable each set of parameters is given the actual data.
+			We pioneered this approach for the cosmic 21cm signal with <a href="https://ui.adsabs.harvard.edu/abs/2015MNRAS.449.4246G/abstract" target="_blank" rel="noopener noreferrer">21CMMC</a>, which runs a 3D <a href="https://ui.adsabs.harvard.edu/abs/2011MNRAS.411..955M/abstract" target="_blank" rel="noopener noreferrer">21cmFAST</a> simulation for every set of parameters it samples.
+			The same framework allows us to combine complementary observations, such as <a href="https://ui.adsabs.harvard.edu/abs/2019MNRAS.484..933P/abstract" target="_blank" rel="noopener noreferrer">galaxy luminosity functions</a>, the <a href="https://ui.adsabs.harvard.edu/abs/2025PASA...42...49Q/abstract" target="_blank" rel="noopener noreferrer">Lyman alpha forest</a> and the <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.526.3170N/abstract" target="_blank" rel="noopener noreferrer">cosmic microwave background</a>.</p>
+			<p class="intro-large"><b>Machine learning</b> can make inference both faster and more accurate.  Our <a href="https://arxiv.org/abs/2309.05697" target="_blank" rel="noopener noreferrer">emulator</a> uses neural networks to predict the summary statistics of a 21cmFAST simulation, at less than a ten-thousandth of the computational cost.  Its <a href="https://arxiv.org/abs/2606.00219" target="_blank" rel="noopener noreferrer">latest version</a> also includes the very first galaxies, whose gas cooled through molecular hydrogen, and was used to interpret upper limits on the 21cm signal from the HERA telescope.
+			Traditional inference also requires a likelihood: the probability of observing the data, given a model.  This is often only known approximately.  With <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.524.4239P/abstract" target="_blank" rel="noopener noreferrer">simulation-based inference</a>, we can instead learn the likelihood from the simulations themselves.  Neural networks can even be trained to infer galaxy properties <a href="https://arxiv.org/abs/2107.00018" target="_blank" rel="noopener noreferrer">directly from 21cm images</a>, without first compressing them into summary statistics.
+			Our latest framework, <a href="https://arxiv.org/abs/2609.09102" target="_blank" rel="noopener noreferrer">TILING</a>, goes a step further: from maps of galaxies and the 21cm signal, it is designed to reconstruct the large-scale <b>initial conditions</b> of the observed volume, i.e. the primordial density fluctuations from which its structures grew.  So far, we have demonstrated this on simulated observations.  With real data, we could then simulate the history of that same volume, including the galaxies that are too faint to be observed.</p>
 			</div>
 			</div>
 				<br><br>
@@ -265,7 +265,7 @@
 							<header>
 								<h4><a href="images/topics/tiling_recovery.jpg" target="_blank" rel="noopener noreferrer">Reconstructing the Universe</a></h4>
 							</header>
-							<p>Matter density (top) and 21cm signal (bottom): the truth, one reconstruction, and the mean of many (<a href="https://arxiv.org/abs/2609.09102" target="_blank" rel="noopener noreferrer">Triantafyllou et al. 2026</a>)</p>
+							<p>Test on a simulated volume. Matter density (top) and 21cm signal (bottom): the truth, one reconstruction, and the mean of many (<a href="https://arxiv.org/abs/2609.09102" target="_blank" rel="noopener noreferrer">Triantafyllou et al. 2026</a>)</p>
 						</article>
 
 						<article>
@@ -281,7 +281,7 @@
 							<header>
 								<h4><a href="images/topics/emulator_ps.jpg" target="_blank" rel="noopener noreferrer">Emulating the 21cm signal</a></h4>
 							</header>
-							<p>21cm power spectrum from one simulation (left) and from our emulator (right), with errors below (<a href="https://arxiv.org/abs/2606.00219" target="_blank" rel="noopener noreferrer">Breitman et al. 2026</a>)</p>
+							<p>21cm power spectrum from one simulation (left) and from our emulator (right). Bottom: their errors with respect to the average of many simulations (<a href="https://arxiv.org/abs/2606.00219" target="_blank" rel="noopener noreferrer">Breitman et al. 2026</a>)</p>
 						</article>
 
 						<article>
@@ -297,7 +297,7 @@
 							<header>
 								<h4><a href="movies/parameter_variation.mp4" target="_blank" rel="noopener noreferrer">Varying galaxy parameters</a></h4>
 							</header>
-							<p>Impact of galaxy parameters on the 21cm signal and UV luminosity functions (credit: J. Park)</p>
+							<p>Impact of galaxy parameters on the 21cm signal and UV luminosity functions (<a href="https://ui.adsabs.harvard.edu/abs/2019MNRAS.484..933P/abstract" target="_blank" rel="noopener noreferrer">Park et al. 2019</a>)</p>
 						</article>
 
 						<article>
@@ -305,7 +305,7 @@
 							<header>
 								<h4><a href="images/topics/tiling_fields.jpg" target="_blank" rel="noopener noreferrer">From initial conditions to data</a></h4>
 							</header>
-							<p>Initial conditions and the resulting matter density, galaxies and 21cm signal (<a href="https://arxiv.org/abs/2609.09102" target="_blank" rel="noopener noreferrer">Triantafyllou et al. 2026</a>)</p>
+							<p>Simulated initial conditions and the resulting matter density, bright galaxies and 21cm signal (<a href="https://arxiv.org/abs/2609.09102" target="_blank" rel="noopener noreferrer">Triantafyllou et al. 2026</a>)</p>
 						</article>
 
 					</div>
