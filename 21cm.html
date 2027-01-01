@@ -52,7 +52,12 @@
             	}
 
 			/* Prevent small remaining horizontal overflow only on this page */
-			html, body { overflow-x: hidden; height: 100%; }
+			html, body { overflow-x: hidden; height: 100%; background-color: #000 !important; color: #e6e6e6 !important; }
+
+			/* Make main page containers transparent so the black background is visible */
+			.wrapper.style4, #Research, .wrapper.style4 .container { background: transparent !important; }
+			/* Ensure footer doesn't override the page background unless it has its own image */
+			footer { background-color: transparent !important; }
 
 			/* Ensure footer reaches the bottom: make page a column flex layout (scoped to this file) */
 			body { display: flex; flex-direction: column; min-height: 100vh; }
@@ -93,18 +98,113 @@
 				flex-wrap: wrap;
 			}
 
-			/* Media list: left-align and show bullets for the images/movies list */
-			.media-list {
-				list-style: disc;
-				list-style-position: outside;
-				padding-left: 3.8rem; /* indent the list */
-				margin-left: 0;
-				text-align: left;
+
+			/* Helios-style carousel (scoped) */
+			.carousel {
+				position: relative;
+				overflow: hidden;
+				padding: 1.5em 0;
+				margin-bottom: 1rem;
 			}
-			.media-list li {
-				margin-bottom: 0.6rem;
+
+			.carousel .reel {
+				white-space: nowrap;
+				position: relative;
+				-webkit-overflow-scrolling: touch;
+				overflow-x: auto;
+				padding: 0 1.5em;
 			}
-            </style>
+
+			.carousel article {
+				display: inline-block;
+				width: 18em;
+				background: transparent;
+				text-align: center;
+				padding: 0 1em 1rem 1em;
+				margin: 0 1.25em 0 0;
+				white-space: normal;
+			}
+
+			.carousel article .image.featured img {
+				width: 100%;
+				height: 11.25em; /* fixed visual height */
+				object-fit: cover;
+				display: block;
+				border-radius: 6px;
+			}
+
+			.carousel article header h3 {
+				margin: 0.65rem 0 0.35rem 0;
+				font-size: 1rem;
+			}
+
+			.carousel article p {
+				margin: 0;
+				font-size: 0.95rem;
+				color: #dcdcdc;
+			}
+
+			/* Arrow controls (simple helio-like visuals) */
+			.carousel .forward,
+			.carousel .backward {
+				position: absolute;
+				top: 50%;
+				width: 3.5em;
+				height: 3.5em;
+				margin-top: -1.75em;
+				cursor: pointer;
+				z-index: 5;
+			}
+
+			.carousel .forward::before,
+			.carousel .backward::before {
+				content: '';
+				display: block;
+				width: 3.5em;
+				height: 3.5em;
+				border-radius: 100%;
+				background-color: rgba(48,48,48,0.6);
+				position: absolute;
+				top: 0;
+				left: 0;
+			}
+
+			.carousel .forward::after,
+			.carousel .backward::after {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				color: #fff;
+				font-size: 1.25rem;
+			}
+
+			.carousel .forward::after { content: '›'; }
+			.carousel .backward::after { content: '‹'; }
+
+			.carousel .forward { right: 0.5rem; }
+			.carousel .backward { left: 0.5rem; }
+
+			/* Center only the carousel descriptions on this page; keep main paragraphs left-aligned */
+			.wrapper.style4 p { text-align: left; }
+			.wrapper.style4 .carousel article p { text-align: center; }
+			.carousel article > header { margin-bottom: 0.35rem; }
+
+			/* Intro: animation next to the text, with larger text on this page only */
+
+			.intro { display: flex; align-items: flex-start; gap: 2rem; padding: 0 1.5rem; }
+			.intro-text { flex: 1; }
+			.intro-text p.intro-large { font-size: 1.25rem; margin-bottom: 1rem; }
+
+			/* Animation to the left of the intro; stacked above it on small screens */
+			.intro-media { flex: 0 0 400px; margin-top: 0.5rem; text-align: center; font-size: 0.9rem; }
+			.intro-media video { display: block; width: 100%; height: auto; border-radius: 6px; margin-bottom: 0.4rem; }
+			@media screen and (max-width: 980px) {
+				.intro { display: block; }
+				.intro-media { max-width: 400px; margin: 0 auto 1.5rem auto; }
+			}
+
+			</style>
 	</head>
 	<body class="is-preload">
 
@@ -135,41 +235,82 @@
 					<header>
 						<h2>The cosmic 21cm signal</h2>
 					</header>
-						<header>
-			<p>The 21-cm line corresponds to the spin-flip transition in the ground state of neutral hydrogen.  It is widely used to study HI in our galaxy and nearby galaxies, but its <a href="https://ui.adsabs.harvard.edu/abs/2019cosm.book.....M/abstract" target="_blank" rel="noopener noreferrer">potential in cosmology is unmatched.</a>
-Before the completion of reionization, the entire Universe was filled with neutral hydrogen.  The 21-cm line can be used to map out the temperature, ionization and density of the intergalactic medium (IGM) during this period that spans <b>over half of the observable Universe</b>.</p>
-
-							<p>Such a dataset will revolutionize our understanding not just of how reionization unfolded, but also of the sources that were responsible.
- 							<a href="https://ui.adsabs.harvard.edu/abs/2015ApJ...807L..12O/abstract" target="_blank" rel="noopener noreferrer">Over 99% of galaxies</a> are likely <b>unseen</b> by even the most powerful telescopes like JWST, and yet they are the <a href="https://ui.adsabs.harvard.edu/abs/2025PASA...42...49Q/abstract" target="_blank" rel="noopener noreferrer">drivers of cosmic reionization</a>, as well as the preceding epoch of <a href="https://ui.adsabs.harvard.edu/abs/2023ApJ...945..124H/abstract" target="_blank" rel="noopener noreferrer">X-ray heating.</a>
-The properties of these first galaxies (e.g. star formation rates, masses, stellar populations, X-ray
-luminosities, etc.) are <a href="movies/parameter_variation.mp4" target="_blank" rel="noopener noreferrer">encoded in the timing and spatial structure of the 21-cm signal.</a></p>
-
-<p>The 21-cm signal also probes fundamental cosmology.  It can measure the <a href="https://ui.adsabs.harvard.edu/abs/2005ApJ...624L..65B/abstract" target="_blank" rel="noopener noreferrer">matter distribution</a>, provide insight into the <a href="https://ui.adsabs.harvard.edu/abs/2019PhRvL.123m1301M/abstract" target="_blank" rel="noopener noreferrer">Hubble
-tension</a> through acoustic oscillations, as well as <a href="https://ui.adsabs.harvard.edu/abs/2024JCAP...01..005F/abstract" target="_blank" rel="noopener noreferrer">exotic dark matter heating / cooling processes.</a></p>
-
-<p><b>The signal is there and it is only a matter of time until we use it to map out our Universe.</b> Current interferometers are pushing towards a statistical detection, but in the following
-decade the multi-billion euro Square Kilometre Array (SKA) observatory has the potential to make a 3D map of the majority of our Universe: a cosmological dataset of unparalleled potential.</p>
-
-<br>
-<p>My collaborators and I are helping these efforts on several fronts, 
-	including developing <a href="21cmFAST.html" target="_blank" rel="noopener noreferrer">simulation tools</a>, 
-	interpreting current <a href="https://ui.adsabs.harvard.edu/abs/2023ApJ...945..124H/abstract" target="_blank" rel="noopener noreferrer">upper limits using a multi-tracer approach</a>, 
-	paving the way for the <a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...699A.131G/abstract" target="_blank" rel="noopener noreferrer">first, credible detection</a>,
-	and preparing for <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...688A.199P/abstract" target="_blank" rel="noopener noreferrer">future transformative images</a> from the SKA.</p>
-
-	<br>
-<p>Here are some relevant images and movies:</p>
-			<ul class="media-list">
-		<li><a href="movies/fiducial_withps.mp4" target="_blank" rel="noopener noreferrer">Redshift evolution of a 2D slice</a> through the EOS simulation of <a href="https://ui.adsabs.harvard.edu/abs/2016MNRAS.459.2342M/abstract" target="_blank" rel="noopener noreferrer">Mesinger et al. (2016)</a> with the corresponding 1D power spectrum.</li>
-		<li><a href="images/Annot_strip_SmallHII_1024.png" target="_blank" rel="noopener noreferrer">Annotated slices through the lightcone (including the global signal and power spectrum)</a> of the "Faint galaxy" model from EOS</li>
-		<li><a href="images/Annot_strip_LargeHII_1024.png" target="_blank" rel="noopener noreferrer">Annotated slices through the lightcone (including the global signal and power spectrum)</a> of the "Bright galaxy" model from EOS</li>
-		<li><a href="images/Lightcone_Park.jpg" target="_blank" rel="noopener noreferrer">Slice through the lightcone</a> of the fiducial <a href="https://ui.adsabs.harvard.edu/abs/2019MNRAS.484..933P/abstract" target="_blank" rel="noopener noreferrer">Park et al. (2019)</a> model</li>
-		<li><a href="movies/parameter_variation.mp4" target="_blank" rel="noopener noreferrer">Movie showing how varying astrophysical parameters</a> affects the 21-cm signal and UV luminosity functions. (<a href="https://ui.adsabs.harvard.edu/abs/2019MNRAS.484..933P/abstract" target="_blank" rel="noopener noreferrer">Park et al. 2019</a>).</li>
-	</ul>
-</header>
 				</div>
+
+			<div class="intro">
+			<div class="intro-media">
+				<a href="movies/fiducial_withps.mp4" target="_blank" rel="noopener noreferrer"><video src="movies/slice_loop.mp4" poster="images/slice_loop.jpg" autoplay muted loop playsinline aria-label="Animated slice through a simulation of the 21cm signal"></video></a>
+				<span>A 1.6 Gpc slice of the 21cm signal evolving over cosmic time</span>
+			</div>
+
+			<div class="intro-text">
+			<p class="intro-large">The <b>21-cm line</b> corresponds to the spin-flip transition in the ground state of neutral hydrogen.  It is widely used to study our galaxy and nearby galaxies, but its <a href="https://ui.adsabs.harvard.edu/abs/2019cosm.book.....M/abstract" target="_blank" rel="noopener noreferrer">potential in cosmology is unmatched</a>.
+			Before the completion of reionization, the entire Universe was filled with neutral hydrogen.  The 21-cm line can be used to map out the temperature, ionization and density of the intergalactic medium (IGM) during this period that spans <b>over half of the observable Universe</b>.
+			Such a dataset will revolutionize our understanding of the first galaxies.  <a href="https://ui.adsabs.harvard.edu/abs/2015ApJ...807L..12O/abstract" target="_blank" rel="noopener noreferrer">Over 99% of them</a> are likely unseen by even the most powerful telescopes like JWST, and yet they are the <a href="https://ui.adsabs.harvard.edu/abs/2025PASA...42...49Q/abstract" target="_blank" rel="noopener noreferrer">drivers of cosmic reionization</a>, as well as the preceding epoch of <a href="https://ui.adsabs.harvard.edu/abs/2023ApJ...945..124H/abstract" target="_blank" rel="noopener noreferrer">X-ray heating</a>.  Their properties are <a href="movies/parameter_variation.mp4" target="_blank" rel="noopener noreferrer">encoded in the timing and spatial structure of the 21-cm signal</a>.
+			The signal also probes fundamental cosmology, including the <a href="https://ui.adsabs.harvard.edu/abs/2005ApJ...624L..65B/abstract" target="_blank" rel="noopener noreferrer">matter distribution</a>, the <a href="https://ui.adsabs.harvard.edu/abs/2019PhRvL.123m1301M/abstract" target="_blank" rel="noopener noreferrer">Hubble tension</a> and <a href="https://ui.adsabs.harvard.edu/abs/2024JCAP...01..005F/abstract" target="_blank" rel="noopener noreferrer">exotic dark matter heating / cooling processes</a>.</p>
+			<p class="intro-large"><b>The signal is there and it is only a matter of time until we use it to map out our Universe.</b>  Current interferometers are pushing towards a statistical detection, and in the following decade the Square Kilometre Array (SKA) has the potential to make a 3D map of the majority of our Universe.
+			My collaborators and I are helping these efforts by developing <a href="21cmFAST.html" target="_blank" rel="noopener noreferrer">simulation tools</a>, interpreting current <a href="https://ui.adsabs.harvard.edu/abs/2023ApJ...945..124H/abstract" target="_blank" rel="noopener noreferrer">upper limits using a multi-tracer approach</a>, paving the way for the <a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...699A.131G/abstract" target="_blank" rel="noopener noreferrer">first, credible detection</a>, and preparing for <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...688A.199P/abstract" target="_blank" rel="noopener noreferrer">future transformative images</a> from the SKA.</p>
+			</div>
+			</div>
+				<br><br>
+				<h3>Related media:</h3>
+				<!-- Helio-style carousel, as on 21cmFAST.html -->
+				<section class="carousel">
+					<span class="backward" aria-hidden="true"></span>
+					<span class="forward" aria-hidden="true"></span>
+					<div class="reel">
+						<article>
+							<a href="movies/fiducial_withps.mp4" class="image featured" target="_blank" rel="noopener noreferrer"><img src="images/slice_ps.jpg" alt="21cm slice and PS evolution"/></a>
+							<header>
+								<h4><a href="movies/fiducial_withps.mp4" target="_blank" rel="noopener noreferrer">21cm slice and PS evolution</a></h4>
+							</header>
+							<p>Redshift evolution of a 2D slice and its 1D power spectrum, from the EOS simulation of <a href="https://ui.adsabs.harvard.edu/abs/2016MNRAS.459.2342M/abstract" target="_blank" rel="noopener noreferrer">Mesinger et al. (2016)</a></p>
+						</article>
+
+						<article>
+							<a href="images/Lightcone_Park.jpg" class="image featured" target="_blank" rel="noopener noreferrer"><img src="images/Lightcone_Park_thumb.jpg" alt="21cm lightcone"/></a>
+							<header>
+								<h4><a href="images/Lightcone_Park.jpg" target="_blank" rel="noopener noreferrer">21cm lightcone</a></h4>
+							</header>
+							<p>Slice through the lightcone of the fiducial <a href="https://ui.adsabs.harvard.edu/abs/2019MNRAS.484..933P/abstract" target="_blank" rel="noopener noreferrer">Park et al. (2019)</a> model</p>
+						</article>
+
+						<article>
+							<a href="movies/parameter_variation.mp4" class="image featured" target="_blank" rel="noopener noreferrer"><img src="images/parameter_variation.jpg" alt="Varying galaxy parameters"/></a>
+							<header>
+								<h4><a href="movies/parameter_variation.mp4" target="_blank" rel="noopener noreferrer">Varying galaxy parameters</a></h4>
+							</header>
+							<p>Impact of astrophysical parameters on the 21cm signal and galaxy UV LFs (<a href="https://ui.adsabs.harvard.edu/abs/2019MNRAS.484..933P/abstract" target="_blank" rel="noopener noreferrer">Park et al. 2019</a>)</p>
+						</article>
+
+						<article>
+							<a href="images/Annot_strip_SmallHII_1024.png" class="image featured" target="_blank" rel="noopener noreferrer"><img src="images/Annot_strip_SmallHII_1024.png" alt="&quot;Faint galaxy&quot; 21cm LC"/></a>
+							<header>
+								<h4><a href="images/Annot_strip_SmallHII_1024.png" target="_blank" rel="noopener noreferrer">"Faint galaxy" 21cm LC</a></h4>
+							</header>
+							<p>Annotated lightcone, global signal and power spectrum of the "Faint galaxy" model of EOS2016</p>
+						</article>
+
+						<article>
+							<a href="images/Annot_strip_LargeHII_1024.png" class="image featured" target="_blank" rel="noopener noreferrer"><img src="images/Annot_strip_LargeHII_1024.png" alt="&quot;Bright galaxy&quot; 21cm LC"/></a>
+							<header>
+								<h4><a href="images/Annot_strip_LargeHII_1024.png" target="_blank" rel="noopener noreferrer">"Bright galaxy" 21cm LC</a></h4>
+							</header>
+							<p>Annotated lightcone, global signal and power spectrum of the "Bright galaxy" model of EOS2016</p>
+						</article>
+
+						<article>
+							<a href="images/gal_21cm_LC.jpg" class="image featured" target="_blank" rel="noopener noreferrer"><img src="images/gal_21cm_LC.jpg" alt="Galaxy and 21cm lightcone"/></a>
+							<header>
+								<h4><a href="images/gal_21cm_LC.jpg" target="_blank" rel="noopener noreferrer">Galaxy and 21cm lightcone</a></h4>
+							</header>
+							<p>Lightcone of bright galaxies and the corresponding 21cm signal (credit: N. Triantafyllou)</p>
+						</article>
+
+					</div>
+				</section>
 			</article>
-				
+	
 			<footer>
 			</footer>
 
@@ -180,49 +321,133 @@ decade the multi-billion euro Square Kilometre Array (SKA) observatory has the p
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
-			<!-- Debug helper: add `.is-hover-debug` on mouseenter to test hover styles -->
-			<script>
-			document.addEventListener('DOMContentLoaded', function(){
-			  var boxes = document.querySelectorAll('#Research .box.style2');
-			  // Preload per-card GIFs declared in `data-gif-src`
-			  var gifImages = document.querySelectorAll('#Research .box.style2 .image.featured img[data-gif-src]');
-			  gifImages.forEach(function(i){ try{ var p = new Image(); p.src = i.dataset.gifSrc; }catch(e){} });
+						<script>
+						document.addEventListener('DOMContentLoaded', function(){
+							document.querySelectorAll('.carousel').forEach(function(carousel){
+								var reel = carousel.querySelector('.reel');
+								var forward = carousel.querySelector('.forward');
+								var backward = carousel.querySelector('.backward');
+								if(!reel) return;
 
-			boxes.forEach(function(b){
-				var img = b.querySelector('.image.featured img');
-				b.addEventListener('mouseenter', function(){
-					b.classList.add('is-hover-debug');
-					try {
-						if(img && img.dataset.gifSrc){
-							// Load GIF first in memory to avoid showing a broken image
-							var loader = new Image();
-							loader.onload = function(){
-								try{
-									if(!img.dataset._origSrc) img.dataset._origSrc = img.src;
-									img.src = loader.src;
-									// JS enlargement
-									img.style.transition = img.style.transition || 'transform 320ms cubic-bezier(.2,.7,.2,1)';
-									img.style.willChange = 'transform';
-									img.style.transform = 'scale(1.12)';
-									img.dataset._jsEnlarged = '1';
-									img.dataset._gifActive = '1';
-								}catch(e){}
-							};
-							loader.onerror = function(){ /* fail silently if GIF missing */ };
-							loader.src = img.dataset.gifSrc;
-						}
-					} catch(e){}
-				});
-				b.addEventListener('mouseleave', function(){
-					b.classList.remove('is-hover-debug');
-					try {
-						if(img && img.dataset._jsEnlarged){ img.style.transform = ''; delete img.dataset._jsEnlarged; }
-						if(img && img.dataset._gifActive && img.dataset._origSrc){ img.src = img.dataset._origSrc; delete img.dataset._origSrc; delete img.dataset._gifActive; }
-					} catch(e){}
-				});
-			});
-			});
-			</script>
+								// Build a transform-based track (three copies) for perfect continuous scrolling
+								var items = Array.from(reel.querySelectorAll('article'));
+								if(items.length === 0) return;
+
+								var track = document.createElement('div');
+								track.className = 'carousel-track';
+								track.style.display = 'inline-flex';
+								track.style.alignItems = 'stretch';
+								track.style.willChange = 'transform';
+
+								// move original items into track
+								items.forEach(function(it){ track.appendChild(it); });
+								// clone items for seamless loop
+								for(var copy = 1; copy < 3; copy++){
+									items.forEach(function(it){ track.appendChild(it.cloneNode(true)); });
+								}
+
+								// clear reel and append track
+								reel.innerHTML = '';
+								reel.appendChild(track);
+
+								// dimensions
+								var itemEl = track.querySelector('article');
+								var gap = 0;
+								function computeDimensions(){
+									var r = itemEl.getBoundingClientRect();
+									var style = window.getComputedStyle(itemEl);
+									gap = parseFloat(style.marginRight) || 0;
+									itemWidth = Math.round(r.width + gap);
+									totalWidth = track.scrollWidth;
+									half = Math.round(totalWidth / 3); // width of one copy
+								}
+								var itemWidth = 0, totalWidth = 0, half = 0;
+								computeDimensions();
+								window.addEventListener('resize', computeDimensions);
+
+								// transform position (px from start), kept in [0, half)
+								var pos = 0;
+								var running = true; // used to pause/resume during animations or hover
+								var isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+								var autoplay = false; // disable automatic autoscroll
+								var speedPxPerSec = 40; // default autoplay speed (inactive when autoplay=false)
+								var fastMultiplier = 3;
+
+								// RAF loop
+								var last = performance.now();
+								function loop(now){
+									var dt = now - last;
+									last = now;
+									// Only advance automatically when autoplay is enabled
+									if(autoplay && running && !isTouch){
+										pos += speedPxPerSec * (dt / 1000);
+										if(pos >= half) pos -= half;
+										track.style.transform = 'translateX(' + (-pos) + 'px)';
+									}
+									requestAnimationFrame(loop);
+								}
+								requestAnimationFrame(loop);
+
+								function pause(){ running = false; }
+								function resume(){ running = true; last = performance.now(); }
+
+								// hover pause
+								carousel.addEventListener('mouseenter', pause);
+								carousel.addEventListener('mouseleave', resume);
+
+								// fast scroll on arrow hover
+								var fastTimer = null;
+								function startFast(dir){ clearInterval(fastTimer); fastTimer = setInterval(function(){
+									pos += dir * (speedPxPerSec * fastMultiplier) * (10 / 1000);
+									if(pos >= half) pos -= half;
+									if(pos < 0) pos += half;
+									track.style.transform = 'translateX(' + (-pos) + 'px)';
+								}, 10); }
+								function stopFast(){ clearInterval(fastTimer); fastTimer = null; }
+								forward && forward.addEventListener('mouseenter', function(){ startFast(1); });
+								forward && forward.addEventListener('mouseleave', function(){ stopFast(); });
+								backward && backward.addEventListener('mouseenter', function(){ startFast(-1); });
+								backward && backward.addEventListener('mouseleave', function(){ stopFast(); });
+
+								// step animation (click)
+								function animateToTarget(targetPos, duration, cb){
+									var startPos = pos;
+									// normalize into same base
+									var halfNow = half || Math.round(track.scrollWidth / 3);
+									var vs = startPos % halfNow; if(vs < 0) vs += halfNow;
+									var vt = targetPos % halfNow; if(vt < 0) vt += halfNow;
+									var delta = vt - vs;
+									if(Math.abs(delta) > halfNow/2){ if(delta > 0) delta -= halfNow; else delta += halfNow; }
+									var t0 = performance.now();
+									pause();
+									(function frame(now){
+										var t = Math.min(1, (now - t0) / duration);
+										var ease = 0.5 - Math.cos(Math.PI * t) / 2;
+										var current = vs + delta * ease;
+										// compute base aligned to startPos
+										var base = Math.floor(startPos / halfNow) * halfNow;
+										pos = base + current;
+										// keep pos in [0, half)
+										pos = ((pos % halfNow) + halfNow) % halfNow;
+										track.style.transform = 'translateX(' + (-pos) + 'px)';
+										if(t < 1) requestAnimationFrame(frame);
+										else { if(cb) cb(); resume(); }
+									})(performance.now());
+								}
+
+								function step(dir){
+									computeDimensions();
+									var target = pos + dir * itemWidth;
+									animateToTarget(target, 360);
+								}
+
+								forward && forward.addEventListener('click', function(e){ e.preventDefault(); step(1); });
+								backward && backward.addEventListener('click', function(e){ e.preventDefault(); step(-1); });
+
+							});
+						});
+						</script>
+
 
 	</body>
 </html>
