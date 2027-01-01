@@ -6,7 +6,7 @@
 -->
 <html lang="en">
 	<head>
-		<title>Inference and Machine Learning</title>
+		<title>Bayesian inference and machine learning</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
@@ -52,7 +52,12 @@
             	}
 
 			/* Prevent small remaining horizontal overflow only on this page */
-			html, body { overflow-x: hidden; height: 100%; }
+			html, body { overflow-x: hidden; height: 100%; background-color: #000 !important; color: #e6e6e6 !important; }
+
+			/* Make main page containers transparent so the black background is visible */
+			.wrapper.style4, #Research, .wrapper.style4 .container { background: transparent !important; }
+			/* Ensure footer doesn't override the page background unless it has its own image */
+			footer { background-color: transparent !important; }
 
 			/* Ensure footer reaches the bottom: make page a column flex layout (scoped to this file) */
 			body { display: flex; flex-direction: column; min-height: 100vh; }
@@ -92,7 +97,114 @@
 				align-items: center;
 				flex-wrap: wrap;
 			}
-            </style>
+
+
+			/* Helios-style carousel (scoped) */
+			.carousel {
+				position: relative;
+				overflow: hidden;
+				padding: 1.5em 0;
+				margin-bottom: 1rem;
+			}
+
+			.carousel .reel {
+				white-space: nowrap;
+				position: relative;
+				-webkit-overflow-scrolling: touch;
+				overflow-x: auto;
+				padding: 0 1.5em;
+			}
+
+			.carousel article {
+				display: inline-block;
+				width: 18em;
+				background: transparent;
+				text-align: center;
+				padding: 0 1em 1rem 1em;
+				margin: 0 1.25em 0 0;
+				white-space: normal;
+			}
+
+			.carousel article .image.featured img {
+				width: 100%;
+				height: 11.25em; /* fixed visual height */
+				object-fit: cover;
+				display: block;
+				border-radius: 6px;
+			}
+
+			.carousel article header h3 {
+				margin: 0.65rem 0 0.35rem 0;
+				font-size: 1rem;
+			}
+
+			.carousel article p {
+				margin: 0;
+				font-size: 0.95rem;
+				color: #dcdcdc;
+			}
+
+			/* Arrow controls (simple helio-like visuals) */
+			.carousel .forward,
+			.carousel .backward {
+				position: absolute;
+				top: 50%;
+				width: 3.5em;
+				height: 3.5em;
+				margin-top: -1.75em;
+				cursor: pointer;
+				z-index: 5;
+			}
+
+			.carousel .forward::before,
+			.carousel .backward::before {
+				content: '';
+				display: block;
+				width: 3.5em;
+				height: 3.5em;
+				border-radius: 100%;
+				background-color: rgba(48,48,48,0.6);
+				position: absolute;
+				top: 0;
+				left: 0;
+			}
+
+			.carousel .forward::after,
+			.carousel .backward::after {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				color: #fff;
+				font-size: 1.25rem;
+			}
+
+			.carousel .forward::after { content: '›'; }
+			.carousel .backward::after { content: '‹'; }
+
+			.carousel .forward { right: 0.5rem; }
+			.carousel .backward { left: 0.5rem; }
+
+			/* Center only the carousel descriptions on this page; keep main paragraphs left-aligned */
+			.wrapper.style4 p { text-align: left; }
+			.wrapper.style4 .carousel article p { text-align: center; padding-bottom: 1.5rem; }
+			.carousel article > header { margin-bottom: 0.35rem; }
+
+			/* Intro: animation next to the text, with larger text on this page only */
+
+			.intro { display: flex; align-items: flex-start; gap: 2rem; padding: 0 1.5rem; }
+			.intro-text { flex: 1; }
+			.intro-text p.intro-large { font-size: 1.25rem; margin-bottom: 1rem; }
+
+			/* Animation to the left of the intro; stacked above it on small screens */
+			.intro-media { flex: 0 0 400px; margin-top: 0.5rem; text-align: center; font-size: 0.9rem; }
+			.intro-media video { display: block; width: 100%; height: auto; border-radius: 6px; margin-bottom: 0.4rem; }
+			@media screen and (max-width: 980px) {
+				.intro { display: block; }
+				.intro-media { max-width: 400px; margin: 0 auto 1.5rem auto; }
+			}
+
+			</style>
 	</head>
 	<body class="is-preload">
 
@@ -121,12 +233,85 @@
 			<article id="Research" class="wrapper style4">
 				<div class="container">
 					<header>
-						<h2>Bayesian Inference and Machine Learning</h2>
-</header>
+						<h2>Bayesian inference and machine learning</h2>
+					</header>
 				</div>
-				UNDER CONSTRUCTION
+
+			<div class="intro">
+			<div class="intro-media">
+				<a href="images/MCMC.gif" target="_blank" rel="noopener noreferrer"><video src="movies/MCMC_loop.mp4" poster="images/MCMC_loop.jpg" autoplay muted loop playsinline aria-label="Animated Bayesian inference, with simulations converging to a mock 21cm observation"></video></a>
+				<span>Inference from a mock 21cm observation and galaxy data. The simulated signal (second strip) converges to the mock observation (top strip) as the galaxy parameters are pinned down (credit: J. Park and B. Greig)</span>
+			</div>
+
+			<div class="intro-text">
+			<p class="intro-large">Observations of the first billion years are indirect, noisy, and come from very different telescopes.  How do we turn them into knowledge about the first galaxies and cosmology?
+			We use <b>Bayesian inference</b>: we simulate the Universe for many different galaxy and cosmological parameters, mimic what each telescope would see, and find which models agree with the actual data.
+			We pioneered this approach for 3D maps of the cosmic 21cm signal with <a href="https://ui.adsabs.harvard.edu/abs/2015MNRAS.449.4246G/abstract" target="_blank" rel="noopener noreferrer">21CMMC</a>, which runs <a href="https://ui.adsabs.harvard.edu/abs/2011MNRAS.411..955M/abstract" target="_blank" rel="noopener noreferrer">21cmFAST</a> simulations on-the-fly.
+			The same framework lets us combine different observations, such as <a href="https://ui.adsabs.harvard.edu/abs/2019MNRAS.484..933P/abstract" target="_blank" rel="noopener noreferrer">galaxy luminosity functions</a>, the <a href="https://ui.adsabs.harvard.edu/abs/2025PASA...42...49Q/abstract" target="_blank" rel="noopener noreferrer">Lyman alpha forest</a> and the <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.526.3170N/abstract" target="_blank" rel="noopener noreferrer">cosmic microwave background</a>, with each one telling us something that the others cannot.</p>
+			<p class="intro-large"><b>Machine learning</b> makes this faster and more accurate.  Our <a href="https://arxiv.org/abs/2309.05697" target="_blank" rel="noopener noreferrer">emulator</a> replaces a simulation with a neural network that is over ten thousand times cheaper to run.  Its <a href="https://arxiv.org/abs/2606.00219" target="_blank" rel="noopener noreferrer">latest version</a> includes the very first galaxies, and was used to interpret data from the HERA telescope.
+			With <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.524.4239P/abstract" target="_blank" rel="noopener noreferrer">simulation-based inference</a>, we can learn the statistics of the data directly from simulations, instead of having to assume them.  Neural networks can even learn <a href="https://arxiv.org/abs/2107.00018" target="_blank" rel="noopener noreferrer">directly from images</a> of the 21cm signal.
+			The ultimate goal is to use all of the information in the sky.  Our new framework, <a href="https://arxiv.org/abs/2609.09102" target="_blank" rel="noopener noreferrer">TILING</a>, reconstructs the <b>initial conditions</b> of an observed patch of the Universe from maps of galaxies and the 21cm signal.  This would allow us to simulate its entire history, including the galaxies that are too faint to be seen.</p>
+			</div>
+			</div>
+				<br><br>
+				<h3>Related media:</h3>
+				<!-- Helio-style carousel, as on 21cmFAST.html -->
+				<section class="carousel">
+					<span class="backward" aria-hidden="true"></span>
+					<span class="forward" aria-hidden="true"></span>
+					<div class="reel">
+						<article>
+							<a href="images/topics/tiling_recovery.jpg" class="image featured" target="_blank" rel="noopener noreferrer"><img src="images/topics/tiling_recovery.jpg" alt="Reconstructing the Universe"/></a>
+							<header>
+								<h4><a href="images/topics/tiling_recovery.jpg" target="_blank" rel="noopener noreferrer">Reconstructing the Universe</a></h4>
+							</header>
+							<p>Matter density (top) and 21cm signal (bottom): the truth, one reconstruction, and the mean of many (<a href="https://arxiv.org/abs/2609.09102" target="_blank" rel="noopener noreferrer">Triantafyllou et al. 2026</a>)</p>
+						</article>
+
+						<article>
+							<a href="images/workflow.jpg" class="image featured" target="_blank" rel="noopener noreferrer"><img src="images/workflow.jpg" alt="Forward-modeling"/></a>
+							<header>
+								<h4><a href="images/workflow.jpg" target="_blank" rel="noopener noreferrer">Forward-modeling</a></h4>
+							</header>
+							<p>Schematic workflow of forward-modeling with 21cmFAST (<a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...701A.236D/abstract" target="_blank" rel="noopener noreferrer">Davies et al. 2025</a>)</p>
+						</article>
+
+						<article>
+							<a href="images/topics/emulator_ps.jpg" class="image featured" target="_blank" rel="noopener noreferrer"><img src="images/topics/emulator_ps.jpg" alt="Emulating the 21cm signal"/></a>
+							<header>
+								<h4><a href="images/topics/emulator_ps.jpg" target="_blank" rel="noopener noreferrer">Emulating the 21cm signal</a></h4>
+							</header>
+							<p>21cm power spectrum from one simulation (left) and from our emulator (right), with errors below (<a href="https://arxiv.org/abs/2606.00219" target="_blank" rel="noopener noreferrer">Breitman et al. 2026</a>)</p>
+						</article>
+
+						<article>
+							<a href="images/topics/eor_history_qin.jpg" class="image featured" target="_blank" rel="noopener noreferrer"><img src="images/topics/eor_history_qin.jpg" alt="Combining observations"/></a>
+							<header>
+								<h4><a href="images/topics/eor_history_qin.jpg" target="_blank" rel="noopener noreferrer">Combining observations</a></h4>
+							</header>
+							<p>Adding the Lyman alpha forest (red) to other data (blue) pins down the history of reionization (<a href="https://ui.adsabs.harvard.edu/abs/2025PASA...42...49Q/abstract" target="_blank" rel="noopener noreferrer">Qin et al. 2025</a>)</p>
+						</article>
+
+						<article>
+							<a href="movies/parameter_variation.mp4" class="image featured" target="_blank" rel="noopener noreferrer"><img src="images/parameter_variation.jpg" alt="Varying galaxy parameters"/></a>
+							<header>
+								<h4><a href="movies/parameter_variation.mp4" target="_blank" rel="noopener noreferrer">Varying galaxy parameters</a></h4>
+							</header>
+							<p>Impact of galaxy parameters on the 21cm signal and UV luminosity functions (credit: J. Park)</p>
+						</article>
+
+						<article>
+							<a href="images/topics/tiling_fields.jpg" class="image featured" target="_blank" rel="noopener noreferrer"><img src="images/topics/tiling_fields.jpg" alt="From initial conditions to data"/></a>
+							<header>
+								<h4><a href="images/topics/tiling_fields.jpg" target="_blank" rel="noopener noreferrer">From initial conditions to data</a></h4>
+							</header>
+							<p>Initial conditions and the resulting matter density, galaxies and 21cm signal (<a href="https://arxiv.org/abs/2609.09102" target="_blank" rel="noopener noreferrer">Triantafyllou et al. 2026</a>)</p>
+						</article>
+
+					</div>
+				</section>
 			</article>
-				
+	
 			<footer>
 			</footer>
 
@@ -137,49 +322,133 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
-			<!-- Debug helper: add `.is-hover-debug` on mouseenter to test hover styles -->
-			<script>
-			document.addEventListener('DOMContentLoaded', function(){
-			  var boxes = document.querySelectorAll('#Research .box.style2');
-			  // Preload per-card GIFs declared in `data-gif-src`
-			  var gifImages = document.querySelectorAll('#Research .box.style2 .image.featured img[data-gif-src]');
-			  gifImages.forEach(function(i){ try{ var p = new Image(); p.src = i.dataset.gifSrc; }catch(e){} });
+						<script>
+						document.addEventListener('DOMContentLoaded', function(){
+							document.querySelectorAll('.carousel').forEach(function(carousel){
+								var reel = carousel.querySelector('.reel');
+								var forward = carousel.querySelector('.forward');
+								var backward = carousel.querySelector('.backward');
+								if(!reel) return;
 
-			boxes.forEach(function(b){
-				var img = b.querySelector('.image.featured img');
-				b.addEventListener('mouseenter', function(){
-					b.classList.add('is-hover-debug');
-					try {
-						if(img && img.dataset.gifSrc){
-							// Load GIF first in memory to avoid showing a broken image
-							var loader = new Image();
-							loader.onload = function(){
-								try{
-									if(!img.dataset._origSrc) img.dataset._origSrc = img.src;
-									img.src = loader.src;
-									// JS enlargement
-									img.style.transition = img.style.transition || 'transform 320ms cubic-bezier(.2,.7,.2,1)';
-									img.style.willChange = 'transform';
-									img.style.transform = 'scale(1.12)';
-									img.dataset._jsEnlarged = '1';
-									img.dataset._gifActive = '1';
-								}catch(e){}
-							};
-							loader.onerror = function(){ /* fail silently if GIF missing */ };
-							loader.src = img.dataset.gifSrc;
-						}
-					} catch(e){}
-				});
-				b.addEventListener('mouseleave', function(){
-					b.classList.remove('is-hover-debug');
-					try {
-						if(img && img.dataset._jsEnlarged){ img.style.transform = ''; delete img.dataset._jsEnlarged; }
-						if(img && img.dataset._gifActive && img.dataset._origSrc){ img.src = img.dataset._origSrc; delete img.dataset._origSrc; delete img.dataset._gifActive; }
-					} catch(e){}
-				});
-			});
-			});
-			</script>
+								// Build a transform-based track (three copies) for perfect continuous scrolling
+								var items = Array.from(reel.querySelectorAll('article'));
+								if(items.length === 0) return;
+
+								var track = document.createElement('div');
+								track.className = 'carousel-track';
+								track.style.display = 'inline-flex';
+								track.style.alignItems = 'stretch';
+								track.style.willChange = 'transform';
+
+								// move original items into track
+								items.forEach(function(it){ track.appendChild(it); });
+								// clone items for seamless loop
+								for(var copy = 1; copy < 3; copy++){
+									items.forEach(function(it){ track.appendChild(it.cloneNode(true)); });
+								}
+
+								// clear reel and append track
+								reel.innerHTML = '';
+								reel.appendChild(track);
+
+								// dimensions
+								var itemEl = track.querySelector('article');
+								var gap = 0;
+								function computeDimensions(){
+									var r = itemEl.getBoundingClientRect();
+									var style = window.getComputedStyle(itemEl);
+									gap = parseFloat(style.marginRight) || 0;
+									itemWidth = Math.round(r.width + gap);
+									totalWidth = track.scrollWidth;
+									half = Math.round(totalWidth / 3); // width of one copy
+								}
+								var itemWidth = 0, totalWidth = 0, half = 0;
+								computeDimensions();
+								window.addEventListener('resize', computeDimensions);
+
+								// transform position (px from start), kept in [0, half)
+								var pos = 0;
+								var running = true; // used to pause/resume during animations or hover
+								var isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+								var autoplay = false; // disable automatic autoscroll
+								var speedPxPerSec = 40; // default autoplay speed (inactive when autoplay=false)
+								var fastMultiplier = 3;
+
+								// RAF loop
+								var last = performance.now();
+								function loop(now){
+									var dt = now - last;
+									last = now;
+									// Only advance automatically when autoplay is enabled
+									if(autoplay && running && !isTouch){
+										pos += speedPxPerSec * (dt / 1000);
+										if(pos >= half) pos -= half;
+										track.style.transform = 'translateX(' + (-pos) + 'px)';
+									}
+									requestAnimationFrame(loop);
+								}
+								requestAnimationFrame(loop);
+
+								function pause(){ running = false; }
+								function resume(){ running = true; last = performance.now(); }
+
+								// hover pause
+								carousel.addEventListener('mouseenter', pause);
+								carousel.addEventListener('mouseleave', resume);
+
+								// fast scroll on arrow hover
+								var fastTimer = null;
+								function startFast(dir){ clearInterval(fastTimer); fastTimer = setInterval(function(){
+									pos += dir * (speedPxPerSec * fastMultiplier) * (10 / 1000);
+									if(pos >= half) pos -= half;
+									if(pos < 0) pos += half;
+									track.style.transform = 'translateX(' + (-pos) + 'px)';
+								}, 10); }
+								function stopFast(){ clearInterval(fastTimer); fastTimer = null; }
+								forward && forward.addEventListener('mouseenter', function(){ startFast(1); });
+								forward && forward.addEventListener('mouseleave', function(){ stopFast(); });
+								backward && backward.addEventListener('mouseenter', function(){ startFast(-1); });
+								backward && backward.addEventListener('mouseleave', function(){ stopFast(); });
+
+								// step animation (click)
+								function animateToTarget(targetPos, duration, cb){
+									var startPos = pos;
+									// normalize into same base
+									var halfNow = half || Math.round(track.scrollWidth / 3);
+									var vs = startPos % halfNow; if(vs < 0) vs += halfNow;
+									var vt = targetPos % halfNow; if(vt < 0) vt += halfNow;
+									var delta = vt - vs;
+									if(Math.abs(delta) > halfNow/2){ if(delta > 0) delta -= halfNow; else delta += halfNow; }
+									var t0 = performance.now();
+									pause();
+									(function frame(now){
+										var t = Math.min(1, (now - t0) / duration);
+										var ease = 0.5 - Math.cos(Math.PI * t) / 2;
+										var current = vs + delta * ease;
+										// compute base aligned to startPos
+										var base = Math.floor(startPos / halfNow) * halfNow;
+										pos = base + current;
+										// keep pos in [0, half)
+										pos = ((pos % halfNow) + halfNow) % halfNow;
+										track.style.transform = 'translateX(' + (-pos) + 'px)';
+										if(t < 1) requestAnimationFrame(frame);
+										else { if(cb) cb(); resume(); }
+									})(performance.now());
+								}
+
+								function step(dir){
+									computeDimensions();
+									var target = pos + dir * itemWidth;
+									animateToTarget(target, 360);
+								}
+
+								forward && forward.addEventListener('click', function(e){ e.preventDefault(); step(1); });
+								backward && backward.addEventListener('click', function(e){ e.preventDefault(); step(-1); });
+
+							});
+						});
+						</script>
+
 
 	</body>
 </html>
