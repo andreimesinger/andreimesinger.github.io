@@ -2832,3 +2832,16 @@ html body #Research .box.style2.is-hover-debug .image.featured img {
 				z-index: 3;
 			}
 		}
+/* Research card hover zoom on larger screens, for every card.
+   The older Research hover rules above sit inside the max-width: 736px block,
+   so they do not apply here. The scale matches the GIF hover script in index.html. */
+@media screen and (min-width: 737px) {
+	#Research .box.style2 .image.featured img {
+		transition: transform 320ms cubic-bezier(.2,.7,.2,1);
+	}
+
+	#Research .box.style2:hover .image.featured img,
+	#Research .box.style2 .image.featured:focus-visible img {
+		transform: scale(1.12);
+	}
+}
