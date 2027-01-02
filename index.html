@@ -194,7 +194,7 @@
 					<div class="row research-grid">
 						<div class="col-4 col-6-medium col-12-small">
 							<article class="box style2">
-								<a href="21cmFAST.html" target="_blank" rel="noopener noreferrer" class="image featured"><img src="images/frame_box.jpg" data-gif-src="images/frame_box.gif" alt="21cmFAST simulation box" /></a>
+								<a href="21cmFAST.html" target="_blank" rel="noopener noreferrer" class="image featured"><img src="images/frame_box.jpg" data-gif-src="images/frame_box.gif" alt="21cmFAST simulation box" style="background: #000;" /></a>
 								<h3><a href="21cmFAST.html" target="_blank" rel="noopener noreferrer">21cmFAST</a></h3>
 								<p>Efficient, accurate, publicly-available simulation code to compute cosmic fields during the first billion years</p>
 							</article>
@@ -300,6 +300,11 @@
 							loader.onload = function(){
 								try{
 									if(!img.dataset._origSrc) img.dataset._origSrc = img.src;
+									// Keep the still image's shape, so a GIF with other proportions does not shift the text below
+									if(!img.style.aspectRatio && img.naturalWidth){
+										img.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+										img.style.objectFit = 'contain';
+									}
 									img.src = loader.src;
 									// JS enlargement
 									img.style.transition = img.style.transition || 'transform 320ms cubic-bezier(.2,.7,.2,1)';
